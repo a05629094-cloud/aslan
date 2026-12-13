@@ -1,0 +1,23 @@
+name: og-image
+on:
+  push:
+    paths:
+      - 'og-image.png.b64'
+      - '.github/workflows/og-image.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 to PNG
+        run: base64 -d og-image.png.b64 > og-image.png
+      - name: Commit the PNG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add og-image.png
+          git commit -m "Add og image" || echo "no change"
+          git push
